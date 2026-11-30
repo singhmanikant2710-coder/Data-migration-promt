@@ -1,38 +1,15 @@
-Hi Srihari and Ashok,
+UAT #261 follow-up – CRM Summary for Management: remove the "##-" numbering prefix from CRM Component
 
-I wanted to request you to please share any available documentation or details related to the Treasury Management Dashboard application, including the MS Access database, existing functionality, business logic, workflows, dependencies, or any other relevant information you may have.
+CORRECTION: Geoff meant the numbering prefix, not "**". Components must show "Risk Recognition" instead of "01-Risk Recognition" (likewise "02-Scorecard Management" → "Scorecard Management", "06-Servicing Systems" → "Servicing Systems", "00-CRM Admin" → "CRM Admin", etc.).
 
-Since we are planning to revamp this application, I would first like to understand the existing system and conduct a proper analysis before proceeding with the development.
+CHANGE (smallest)
+- Extend componentText() (ReviewSummaryForManagementPDF.tsx, added in #261) to also strip a leading "NN-" prefix (two digits + hyphen, optional spaces), after removing any leading "*". Display only.
+- Order must stay exactly as today (still sorted on the original value from the server).
+- Apply the same display in the CRM Summary for Management Excel export (Findings sheet), reusing componentText() – no second copy.
+- Do NOT change other reports (CRM Summary, CRM Findings & Observations, Findings for Management, Excel exports of other reports) or any stored data.
 
-Having these details will help me assess the scope, identify the required changes, and provide a more accurate timeline for the revamp.
-
-I would really appreciate your support in sharing whatever information is currently available.
-
-Thank you for your time and support!
-
-
-
-Hi Srihari and Ashok,
-
-I hope you are doing well.
-
-As we are planning to revamp the Treasury Management Dashboard application, I would like to request your help in sharing any existing documentation or information available for this application.
-
-Specifically, it would be helpful to have details regarding:
-
-- MS Access database and related files.
-- Existing application functionality and business workflows.
-- Business logic and dependencies.
-- Any technical documentation or reference materials.
-- Any additional information that could help us understand the current system.
-
-Before starting the revamp, I would like to perform a thorough analysis of the existing application to understand its architecture, functionality, and overall scope.
-
-Having this information upfront will help me assess the effort involved and provide a realistic and accurate delivery timeline.
-
-I would greatly appreciate your support in sharing whatever information is available.
-
-Thank you for your time and cooperation.
-
-Best regards,
-Manikant
+REPORT (in chat, not in a file)
+- CHANGED (file:line), before/after for each component value (00–07), a value without a prefix, NULL.
+- npx tsc --noEmit, npm run build.
+- git status (restore next-env.d.ts / tsconfig.tsbuildinfo; leave pre-existing SQL scripts, test-data/ and devin-output/ alone).
+- Do not commit or push.

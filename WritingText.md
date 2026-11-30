@@ -1,24 +1,17 @@
-Geoff's #257 comments (final – these replace my earlier D1–D12 answers where they differ):
-"Rework the CRM Summary report to follow the same format and layout as the CRM Summary for Management report. However, the 'Findings' tab would include Findings and Observations. You can leave the tab name as 'Findings'.
-Similarly, rework the CRM Findings and Observations report to follow the same format and layout as the CRM Findings for Management report. However, the 'Findings' tab will need a 'Severity' column added to distinguish between Findings and Observations. Also, could the 'Finding Counts' tab include a Finding Count column, an Observation Count column, and a Total Count column?"
+Thanks, Geoff – that sounds good. I'll look forward to tomorrow's call to walk through the dual revisions enhancement (#232) and record retention (#244).
 
-IMPLEMENT:
-1. CRM Summary Excel = exactly the CRM Summary for Management Excel layout (Reviews, Scorecards, Findings, Filters sheets; same columns, column names, order, formats, rating display, componentText #261, toast), using the CRM Summary data. Differences only:
-   - Findings sheet contains Findings AND Observations (all findings the CRM Summary report includes), tab name "Findings", with the Severity column.
-   - Keep the CRM Summary's existing Bank/CAS PD "best scorecard" rule for the PD values.
-   - File name "CRM Summary.xlsx".
-2. CRM Findings & Observations Excel = exactly the CRM Findings for Management Excel layout (Findings, Finding Counts, Filters; same columns, names, order/grouping, formats, component display), using the CRM Findings & Observations data. Differences only:
-   - Findings sheet: add a "Severity" column (Finding / Observation) right after Code.
-   - Finding Counts sheet: columns CRM Component, Code, Finding Type, Finding Count, Observation Count, Total Count (Total = Finding + Observation).
-   - Drop the CRM-00 "No CRM findings" placeholder rows (the sister report and the PDF do not have them).
-   - Add the Reporting Type line to the Filters sheet (D11).
-   - File name "CRM Findings and Observations.xlsx".
-3. Reuse the sister layout functions/helpers – generalise minimally rather than copying. The two sister exports (CRM Summary for Management, CRM Findings for Management) must stay exactly as they are.
-4. Add `comments` to the CrmFindingsObservationsFinding type; delete the old page.tsx branches and CRM_NO_FINDING_DEFAULTS (D9).
-5. PDFs and all other exports unchanged.
+On #244, one point ahead of our call: the record retention feature needs a one-time database script in each environment (create-record-retention-objects.sql). It sets up the database objects the feature uses; it does not remove any data by itself. This script has not yet been run in QA, which is why #244 can't be tested there yet. Lekkala Chakravarthy will run it in QA today, so #244 will be ready for you to test, and we can walk through it together tomorrow.
 
-REPORT (in chat, not in a file):
-- ADDED / CHANGED / REMOVED (file:line).
-- For each report: sheet list and columns before → after, and the list of columns that were removed compared with today's export.
-- Checks: one sample and no sample; a review with only observations; rich-text comments (#257); row counts vs PDF; Finding Counts totals = Findings sheet rows.
-- npx tsc --noEmit, npm run build, git status (restore next-env.d.ts / tsconfig.tsbuildinfo; leave pre-existing SQL scripts, test-data/ and devin-output/ alone). Do not commit or push.
+No need to apologise at all about the emails – that's a sensible change. I'll update the two notification emails so they go to a single recipient:
+- Review Ready for Approval (CRO Complete): sent only to the CRO Manager, with no Cc/Bcc.
+- Review Approved (MGR Approval): sent only to the CRO, with no Cc/Bcc.
+The regular memo emails will keep the Bcc as they are today.
+
+I've also completed the three follow-ups from your earlier note:
+- #261 – CRM Summary for Management now shows the CRM Component without the numbering prefix (e.g. "Risk Recognition" instead of "01-Risk Recognition"), in both the PDF and the Excel export.
+- #237 – Review Progress now has an "Excel Export" button next to Home, with the same columns and format as the Review Queue export. It exports the reviews shown on screen (selected sample, status tile and row filter).
+- #257 – The CRM Summary and CRM Findings & Observations Excel exports now follow the layout of their sister reports. CRM Summary has Reviews, Scorecards, Findings (Findings and Observations, with Severity) and Filters tabs. CRM Findings & Observations has a Findings tab with a Severity column and a Finding Counts tab with Finding, Observation and Total counts. I've noted in the log the columns that are no longer included, so please let me know if you'd like any of them back.
+
+These, along with #258 and #262, will be in QA in about an hour – I'll message you as soon as they're ready to test.
+
+Thank you again for all the testing and feedback!

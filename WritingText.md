@@ -1,10 +1,10 @@
-SELECT TOP 5 r.Review_id, r.Sample_id, r.Customer_name, r.CRO_email, r.CRO_manager_email
-FROM dbo.[02_CORE_02_Reviews] r
-JOIN dbo.[02_CORE_01_Samples] s ON s.Sample_id = r.Sample_id
-WHERE ISNULL(r.Locked, 0) = 0
-  AND ISNULL(r.Cancelled, 0) = 0
-  AND ISNULL(s.Closed, 0) = 0
-  AND r.Completed_date IS NULL
-  AND r.Review_approval_date IS NULL
-  AND ISNULL(r.CRO_email, '') <> ''
-  AND ISNULL(r.CRO_manager_email, '') <> '';
+Hi Geoff,
+
+Quick update: the notification email change is done and tested in Dev.
+- Draft Review Complete (CRO Complete): opens addressed only to the CRO Manager, with Cc and Bcc empty.
+- Review Approved (MGR Approval): opens addressed only to the CRO, with Cc and Bcc empty.
+- Regular memo emails still include the CRO and CRO Manager in Bcc, as before.
+
+This change, along with #237 (Review Progress export), #257 (Excel layouts), #258 (sample loading), #261 (CRM Component without the number prefix) and #262 (Memo/Linesheet formatting), will be in the next QA deployment. I'll let you know as soon as it's ready for testing.
+
+Thank you!

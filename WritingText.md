@@ -1,3 +1,2 @@
-Reference file (Geoff's "before" example from QA, review 21865):
-test-data/uat262/<file name>.pdf
-Compare your output with this file. Use it only locally – do not commit it or copy it anywhere else.
+SELECT UNICODE(SUBSTRING(Risk_rating_justification, CHARINDEX(N'post', Risk_rating_justification) + 4, 1)) AS HyphenCode
+FROM dbo.[02_CORE_02_Reviews] WHERE Review_id = 21865;

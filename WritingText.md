@@ -1,3 +1,5 @@
-Hi Nitika, at the moment, Richard Bowers (ET Manager) is the only additional stakeholder I can suggest. I'm not fully aware of the other teams or their respective points of contact. Srihari or Ashok might be able to help identify the relevant stakeholders from other teams.
-
-I'll check with them and share any additional names if I get more information.
+SELECT 'Samples' AS T, COUNT(*) AS Cnt FROM dbo.[02_CORE_01_Samples] WHERE Sample_id BETWEEN 378 AND 385
+UNION ALL SELECT 'Reviews', COUNT(*) FROM dbo.[02_CORE_02_Reviews] WHERE Sample_id BETWEEN 378 AND 385
+UNION ALL SELECT 'Accounts', COUNT(*) FROM dbo.[02_CORE_04_Accounts] a JOIN dbo.[02_CORE_02_Reviews] r ON r.Review_id = a.Review_id WHERE r.Sample_id BETWEEN 378 AND 385
+UNION ALL SELECT 'Findings', COUNT(*) FROM dbo.[02_CORE_07_Findings] f JOIN dbo.[02_CORE_02_Reviews] r ON r.Review_id = f.Review_id WHERE r.Sample_id BETWEEN 378 AND 385
+UNION ALL SELECT 'All reviews (total)', COUNT(*) FROM dbo.[02_CORE_02_Reviews];

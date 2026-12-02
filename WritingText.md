@@ -1,45 +1,56 @@
-Hi Geoff,
+TREASURY MANAGEMENT / IOLTA – USER MEETING QUESTIONS
 
-Here is a step-by-step guide for testing #232 (protection against two people overwriting each other's changes).
+1. Scope
+   1. Is this the "IOLTA Enhancements" project (TMUTIL-4557 / DEPSYS-884)?
+   2. Is 31 Jan 2027 still the target go-live date?
+   3. Which modules are in scope: Administration, ACH, Remittance, Fee Charging, Account Clean-up?
+   4. Are the IOLTA monthly reports also part of the new application?
 
-WHAT THE FEATURE DOES
-Before this change, if two people had the same review open and both clicked Save, the second Save silently overwrote the first person's changes. Now CASRR checks, when you click Save, whether someone else saved the same review after you opened it. If they did, your Save is stopped, nothing is overwritten, and you see the message:
-"This review was updated by another user. Please refresh to see the latest changes before saving."
-Your unsaved changes stay on your screen, so nothing you typed is lost.
-Note: the same review open in two browser tabs is treated the same way as two different people.
+2. Users & Roles
+   5. Who uses the application today, and how many users are there?
+   6. Who can add or edit data, and who can only view it?
+   7. Is there an approval or maker-checker step anywhere?
 
-WHAT YOU NEED
-Either two people (e.g. you and another CRO), or one person with the same review open in two browser tabs/windows. Use a QA review that is not locked.
+3. Current MS Access Application
+   8. Can you walk us through the application live, screen by screen?
+   9. What tasks are done daily, monthly, and quarterly?
+   10. Can you share a copy of the Access file (.accdb/.mdb)?
+   11. Is it linked to SQL Server, Excel, or any other source?
+   12. Which forms, reports, and macros are still used, and which are obsolete?
 
-TEST 1 – The second Save is stopped
-1. Person A and Person B (or Tab A and Tab B) open the same review.
-2. Both click Edit.
-3. Person A types "TEST A" in Key Risks and clicks Save. The review saves normally.
-4. Person B (without refreshing) types "TEST B" in Key Risks and clicks Save.
-   Expected: Person B sees the "updated by another user" message; "TEST B" stays on Person B's screen; nothing is saved for Person B.
-5. Person A refreshes the page.
-   Expected: Person A still sees "TEST A" – it was not overwritten.
+4. Data Sources
+   13. How does IOLTA account data come from Hogan (file extract, DB feed, or manual entry)?
+   14. How often is the data refreshed?
+   15. How are IOLTA accounts identified (only Hogan SubProduct 58, or other criteria too)?
+   16. Is the TM_PLATFORM_TEST database related to this application?
 
-TEST 2 – Saving different tabs is also protected
-Repeat Test 1, but Person A edits Key Risks and Person B edits a different tab (e.g. Scorecard comments).
-   Expected: Person B's Save is still stopped. The check is for the whole review, so a person always sees the latest version before saving.
+5. Business Logic
+   17. How are fees calculated and charged to the master account?
+   18. How is interest calculated on IOLTA accounts?
+   19. Who receives the remittance (e.g., state bar foundation), and how is it calculated?
+   20. Can you share sample input data and expected output from past months for validation?
 
-TEST 3 – What happens after the message (Refresh)
-After the message in Test 1 or 2, Person B clicks Refresh. The latest version of the review loads (including Person A's changes), and a box "Restore unsaved changes?" appears with three choices:
-- Restore and save – saves Person B's changes on top of the latest version. In the fields Person B changed, Person B's values replace Person A's. Use this when you are sure your values should win.
-- Discard draft – throws away Person B's unsaved changes and keeps the latest saved version.
-- Decide later – closes the box without saving, so Person B can first look at what Person A changed before deciding what to re-enter.
-   Expected: each button behaves as described, and no change is saved without someone clicking Save or Restore and save.
+6. ACH & Remittance
+   21. Do we generate an ACH/NACHA file? Where is it sent?
+   22. Who reviews or approves it before it is sent?
+   23. Is there a fixed file format we must follow?
 
-TEST 4 – Normal work is not affected
-One person, one tab: edit and save several times in a row, on different tabs, add and delete a covenant or policy exception.
-   Expected: no "updated by another user" message appears at any point.
+7. Reports & Outputs
+   24. What is published to TM SharePoint, and in what format (Excel/PDF)?
+   25. Who consumes the output, and is any other system or team dependent on it?
 
-GOOD TO KNOW
-- If a review is open in a browser from before the new version was deployed, the first Save may show the message once. Refreshing the page resolves it.
-- Closing the message (X) keeps your unsaved changes on screen; you can copy anything you need before refreshing.
+8. Pain Points & Expectations
+   26. What are the biggest problems or manual steps today?
+   27. What are the must-have features for go-live, and what can come in a later phase?
 
-Happy to walk through this together on a call if that is easier.
+9. Security & Compliance
+   28. Do you need an audit trail (who changed what and when)?
+   29. Are there record retention or compliance requirements?
+   30. Should access be controlled through AD groups?
 
-Thanks,
-Manikant
+10. Next Steps
+   31. Who is our primary SME for day-to-day questions?
+   32. Is there an existing BRD/FRD or any requirement document?
+   33. Who will perform UAT?
+   34. Can we get access to the Access file, the Jira tickets, SharePoint, and the database?
+   35. How often should we meet for follow-ups?

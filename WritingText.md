@@ -1,9 +1,20 @@
-Thanks, Geoff – that plan works well for me.
+SELECT name, type_desc, create_date
+FROM sys.objects
+WHERE name LIKE '%Retention%'
+ORDER BY name;
 
-I'll follow up with Ashok and Lekkala today on the record retention script, so the tables are in place in QA and you can test #244. I'll let you know as soon as it's done.
 
-I'll also turn around the Excel report column updates as soon as I receive your list, and take care of #264, so that everything is ready for your final validation in QA.
+Hi Lekkala,
 
-Targeting the last week of 2026 for the Production release makes good sense, with fewer users in the application. To fit the roughly two-week approval window, I'll aim to have all changes complete in QA well before then, and I'll be available during that week to support the release and your validation in Production.
+Hope you're doing well. Thanks again for completing DBA-18809.
 
-Thank you for coordinating this!
+Could you please help with one more item for CASRR in QA? We need the record retention database objects created, so the business owner (Geoff) can test the record retention enhancement (#244):
+
+scripts/sql/create-record-retention-objects.sql
+
+The script only creates the database objects used by the feature; it does not delete or change any existing data, and it can safely be re-run. A rollback script (rollback-create-record-retention-objects.sql) is also available if needed.
+
+If a separate DBA ticket is required for this, please let me know and I'll raise it. Geoff is planning the Production release for the last week of December, so it would be great if this could be done in QA this week.
+
+Thank you!
+Manikant

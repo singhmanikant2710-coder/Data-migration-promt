@@ -1,14 +1,22 @@
-Thanks, Geoff – and thank you for the detailed Excel follow-up.
+UAT #264 – Review Type drop-down driven by the Selections table
 
-Given the IT freeze from 12/12 to 1/11, my plan is to complete all of these items and have them deployed to QA before the freeze begins (targeting Thursday, 12/11), so you can validate them in QA during the freeze and everything is ready for Production approval after 1/11:
-- Date filter bug in CRM Findings and Observations and CRM Findings for Mgmt – my first priority. I'll find the cause and check the same date logic across all reports.
-- Review Status moved between Sample ID and Start Date on the Filters tab of every report.
-- New columns: CRM Summary (Completed, Approved, Finalized dates), CRM Summary for Mgmt (Finalized date), CRM Scorecard Results (four columns, with Scorecard Assessment moved next to Scorecard Type), Policy Exceptions (three columns) and Non-Compliant Covenants (three columns).
-- Final Memos: Finalized Date shown as MM/DD/YYYY.
-- No changes to PD-LGD Grade Changes or CRO Review Production other than the Review Status row.
+REQUIREMENT (Geoff)
+The Review Type drop-down (Samples / Load Samples) is a fixed list today. Point it to dbo.[03_LIBRARY_09_Selections]: Tab = "Samples", Section = "Review Type", Selection ID = auto number, Selection = Target, Portfolio, Underwriting, Grade Change, CCL (Geoff enters these himself; "Target" replaces today's "Targeted"). No "add new review type" option in the UI – managed only through the Selections table.
 
-I'll also confirm with John whether QA deployments are allowed during the freeze. If they aren't, I'll make sure everything reaches QA by 12/11. If any column turns out to need data the reports don't currently pull, I'll let you know right away.
+PHASE 1 – READ-ONLY DISCOVERY (no edits)
+- Every place the Review Type list is defined or used with file:line: Load Samples grid / Edit / Add Customer, sample upload validation (CSV/XLSX – does it validate Review Type values?), Review Form (if editable), Review Queue/Progress filters, reports and exports.
+- Any logic that depends on a specific value (e.g. "CCL" in load-samples/page.tsx ~109/1666, "Targeted", "Portfolio") – list it and say whether a renamed/new value would break it.
+- How other drop-downs already read from Selections (existing API/lookup helper, e.g. getSelections / lookups.ts / Selections repository) – reuse that, no new endpoint unless needed.
+- Distinct Review_type values stored today (give me a read-only SQL incl. NULL and counts), on Reviews and the sample load temp table.
 
-I'm also following up with Lekkala on the record retention script in QA, so #244 can be tested before the freeze as well.
+PHASE 2 – PLAN (smallest generic change)
+- Drop-down options = Selections rows (Tab "Samples", Section "Review Type"), ordered by Selection ID, values stored exactly as the Selection text.
+- Existing stored values are never changed. If a row's current value is not in the list (e.g. "Targeted"/"Targetted"), still show it as the selected value (display only) until the user picks a new one.
+- Upload validation (if any) uses the same Selections list.
+- Keep value-dependent logic working (e.g. CCL); if any logic compares to "Targeted", report it.
+- No schema change. Provide an idempotent DEV-ONLY scripts/sql/ seed (+ rollback) for the 5 rows, header "DEV ONLY – Geoff adds these in QA/Prod".
+- Do NOT decide silently – list decisions with recommendations:
+  1. If no Selections rows exist (e.g. before Geoff adds them in QA/Prod): show an empty list, or fall back to the current fixed list?
+  2. Should existing "Targeted"/"Targetted" data be updated to "Target" (DBA script), or left as is?
 
-Thanks!
+STOP after Phase 2 and wait for my answers. Report in chat only.

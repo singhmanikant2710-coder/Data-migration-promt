@@ -1,8 +1,8 @@
-Hi John, thanks for flagging this – I'm back and looking into it now.
+Hi John, thanks for confirming. That matches what I found – the server's upload limit is set too low, which is why both the CSV and .txt versions (and last month's file) were rejected before the import even started.
 
-The message means the upload request returned an error page instead of a normal response, so the real error is hidden behind it. Based on the screenshot, the most likely causes are the file size (this month's Data Mart file is large and may exceed the server's request limit or time out) or the file format – the file selected is a .txt file, while the upload expects CSV or XLSX.
+I'm raising the allowed size for the monthly upload (to 500 MB, configurable so we can increase it further if needed) and updating the import so it handles large files efficiently. The screen will also show a clear message instead of the technical error.
 
-Could you please try saving the file as CSV (UTF-8) and uploading again? If it still fails, please let me know the file size and I'll check the server logs and fix it on our side today. I'll also improve the screen so it shows a clear message instead of this technical error.
+I'll test it in Dev with a file of the same size and let you know once it's ready for QA/Prod.
 
 Thanks,
 Manikant

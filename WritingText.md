@@ -1,2 +1,12 @@
-1: B – show the Proper Case label exactly as in the Reports dropdown ("Completed", "Approved", "Distributed", "Finalized"); blank stays "No Selection". Keep the value sent to the API unchanged (lowercase); only the Excel display changes.
-2: B – remove the extra "REVIEW STATUS (REPORT)" row from CRO Review Production so the Filters tab has a single REVIEW STATUS row in the standard position. Do not change the CRO data sheets or the backend reviewStatusLabel used elsewhere (e.g. PDF).
+Hi Srihari,
+
+I hope you are doing well.
+
+During today's call, Nitika mentioned that the Treasury Management Dashboard has been marked as Out-of-Scope in the tracker, and she suggested that I check with you to confirm.
+
+Could you please confirm whether this application is out of scope? If it is, I would really appreciate your guidance on which application or task I should pick up next.
+
+Thank you for your time and support.
+
+Regards,
+Manikant

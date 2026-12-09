@@ -1,33 +1,27 @@
-git status
-git restore frontend/next-env.d.ts frontend/tsconfig.tsbuildinfo
+CASRR – Excel exports: add "REVIEW STATUS" row to the Filters tab of every report
 
-git add backend/src/Casrr.Infrastructure/SqlServer/SqlCrmFindingsObservationsReportRepository.cs \
-        backend/src/Casrr.Infrastructure/SqlServer/SqlChecklistQuestionnaireReportRepository.cs \
-        backend/src/Casrr.Infrastructure/SqlServer/SqlCovenantsSummaryReportRepository.cs \
-        backend/src/Casrr.Infrastructure/SqlServer/SqlManagementSummaryReportRepository.cs \
-        backend/src/Casrr.Infrastructure/SqlServer/SqlCovenantViolationsReportRepository.cs
+Geoff's request: on the Filters sheet of every report Excel export, add a row for Review Status, placed between the SAMPLE ID row and the START DATE row. This applies to all reports, including PD-LGD Grade Changes and CRO Review Production (for those two, this row is the ONLY change).
 
-git diff --cached --name-only
-git commit -m "Reports: remove silent TOP row caps so CRM Findings & Observations (and related reports) return all records for the selected date range"
-git push origin develop
+PHASE 1 – Read-only discovery (no changes). Report with file:line:
+1. Where the Filters sheet is built (shared #256 builder in frontend/src/lib/reportExcelExport.ts / reportExcelSheets.ts or similar) and how the filter rows/labels/order are defined.
+2. List EVERY report Excel export and whether it uses the shared Filters builder or builds its own Filters sheet (including PD-LGD Grade Changes, CRO Review Production, CRM Final Memos, Review Queue / Review Progress exports if they have a Filters sheet).
+3. For each report: where the selected Review Status comes from on the Reports page (state/variable name, value format, e.g. "Completed"/"Approved"/"Finalized"/blank), and whether that report's page even has a Review Status filter.
+4. How blank/unselected filters are currently shown on the Filters sheet (empty cell, "All", "(none)", etc.) and the exact label style of existing rows (e.g. "SAMPLE ID", "START DATE").
 
+PHASE 2 – Plan the smallest generic change:
+- Add one "REVIEW STATUS" row in the shared builder, between SAMPLE ID and START DATE, using the same label style and the same blank-value convention as the other filter rows.
+- Value = the Review Status actually selected for that report run (the same value sent to the API). When nothing is selected, use the existing blank convention.
+- For a report whose page has no Review Status filter, still show the row with the blank convention (so all Filters tabs have the same layout) – unless Phase 1 shows the shared builder only shows rows that apply; then tell me and follow the existing convention.
+- Any report that builds its own Filters sheet: add the same row in the same position.
+- No backend/SQL change unless the status is not available on the frontend.
 
-Fixed. CRM Findings & Observations (and CRM Findings Only) returned only the 250 most recent reviews, so older months in a longer date range were cut off. The limit has been removed and the report now returns all matching records for any date range. The same hidden limit was removed from Checklist Questionnaire and a few other reports. Tested in Dev: January–September now returns all months (Completed 455 rows, Finalized 545 rows).
+PHASE 3 – Implement only the planned change. Do not change data sheets, column order, formatting, file names or PDFs.
 
-CRM Findings for Management had no such limit. It shows only items at level "Finding" (Key Findings and Observations are excluded by design, per Bug 208/217), so months that contain only Observations or Key Findings will not appear in this report.
-
-
-Hi Geoff,
-
-Quick update on the Excel follow-up items:
-
-1. Date filter – CRM Findings & Observations: Fixed. The report was limited to the 250 most recent reviews, which is why only the last 3–4 months appeared for longer date ranges. It now returns all records for the selected range (tested in Dev for January–September).
-
-2. CRM Findings for Management: This report has no such limit. It lists only items at level "Finding" – Key Findings and Observations are excluded by design (Bug 208/217) – so a month with only Observations or Key Findings will not appear. If you still see a month missing that you expect, please send me the filters you used and I'll check it right away.
-
-One note: when Review Status is left blank, the Start/End dates are not applied (the report returns all completed reviews). Please let me know if you'd like the dates to apply even when no status is selected.
-
-I'm now working on the remaining items (Review Status on the Filters tab, Finalized Date format, and the new columns) and will keep you posted. Everything is on track for QA before the freeze.
-
-Thanks,
-Manikant
+PHASE 4 – Verify and report:
+- Root cause / where the row was missing.
+- ADDED and REMOVED/CHANGED (file:line).
+- On-screen (Excel Filters tab) before/after for: one report with status Completed, one with Finalized, one with status blank, PD-LGD Grade Changes, CRO Review Production.
+- NULL/edge cases: blank status, a report without a status filter.
+- Confirm data sheets of all reports are unchanged.
+- Builds (tsc, npm run build; dotnet build if backend touched), git status (restore next-env.d.ts and tsconfig.tsbuildinfo).
+Do not commit or push.

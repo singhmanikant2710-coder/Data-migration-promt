@@ -1,24 +1,39 @@
-CASRR – CRM Final Memos Excel export: show Finalized Date as MM/DD/YYYY
+Hi Geoff,
 
-Geoff's request: in the CRM Final Memos Excel export, the Finalized Date column must show as MM/DD/YYYY (e.g. 03/07/2026), like the date columns in the other report exports.
+I'm starting on the new Excel columns. To get them exactly right, could you please confirm the column names (and where each should go) for the following reports? If it's easier, you can just mark them up in the Excel files you shared earlier.
 
-PHASE 1 – Read-only discovery (no changes). Report with file:line:
-1. Where the CRM Final Memos Excel is built (inline in frontend/src/app/reports/page.tsx around :1540, or elsewhere) and how the Finalized Date cell is written today (string, ISO text, JS Date, numFmt) – and what Geoff currently sees (e.g. "2026-03-07T00:00:00" or a serial number).
-2. How the other report exports write dates (shared #256 helpers in reportExcelExport.ts / reportExcelSheets.ts: real Excel date + numFmt "mm/dd/yyyy", time-zone handling).
-3. Any other date columns in the Final Memos export with the same problem (list them; fix only if they have the same defect, and tell me).
-4. The API field and its format for Finalized Date, and how NULL is returned.
+1. CRM Summary – Reviews tab: Completed Date, Approved Date and Finalized Date – is that correct, and where should they go?
+2. CRM Summary for Management: Finalized Date – where should it go?
+3. CRM Scorecard Results: which 4 new columns, and in what order? (I'll also move Scorecard Assessment to the right of Scorecard Type.)
+4. Credit Policy Exceptions: which 3 new columns, and in what order?
+5. Non-Compliant Covenants: which 3 new columns, and in what order?
 
-PHASE 2 – Plan the smallest generic change:
-- Reuse the existing shared date helper / numFmt used by other report exports, so the cell is a real Excel date displayed as MM/DD/YYYY (sortable/filterable), with no time-zone day shift.
-- NULL/empty Finalized Date → empty cell (not 01/00/1900, "Invalid Date" or "null").
-- Do not change other columns, column order, file name, the 500-row #259 message, or the PDF.
+Also, should the dates be shown as MM/DD/YYYY, like the other date columns?
 
-PHASE 3 – Implement only the planned change.
+Once I have this, I'll make the changes and include them in the QA release before the freeze.
 
-PHASE 4 – Verify and report:
-- Root cause.
-- ADDED and REMOVED/CHANGED (file:line).
-- Excel before/after for: a finalized memo, a memo with NULL Finalized Date, and a date near month/year boundary (e.g. 01/01 or 12/31) to prove no time-zone shift.
-- Other reports unaffected.
-- Builds (tsc, npm run build), git status (restore next-env.d.ts and tsconfig.tsbuildinfo).
-Do not commit or push.
+Thanks,
+Manikant
+
+
+
+1. Monthly Upload – large Data Mart files fail to upload
+Uploading the monthly Data Mart file (107 MB) failed with "Unexpected token '<', "<!DOCTYPE"... is not valid JSON". Last month's file also failed. Cause: the whole file was sent in one request and was blocked by the Azure size limit. Fix: CSV is now validated and saved in small pieces from the browser, max size 500 MB (configurable), with clear error messages. Status: Fixed in Dev.
+
+2. CRM Findings & Observations – longer date ranges show only the last 3–4 months
+The report query was limited to the 250 most recent reviews (TOP 250), so older months were cut off. The same hidden limit existed in Checklist Questionnaire and a few other reports. Fix: removed the row limits; all records for the selected range are returned. Status: Fixed in Dev.
+
+3. CRM Findings for Management – fewer months than CRM Summary
+Investigated: no row limit. The report shows only level "Finding" items (Key Findings and Observations are excluded by design, Bug 208/217). Geoff confirmed OK. Status: No change needed.
+
+4. Report Excel exports – Review Status missing from the expected place on the Filters tab
+Review Status was shown as the last row. Fix: moved it between SAMPLE ID and START DATE for all reports, shown in Proper Case; removed the duplicate status row in CRO Review Production. Status: Fixed in Dev.
+
+5. Reports – reports can run without a Review Status
+When Review Status was blank, Start/End dates were ignored and results were misleading. Fix: Review Status is now required; PDF and Export buttons stay disabled until Report Name and Review Status are selected. Status: Fixed in Dev.
+
+6. CRM Final Memos Excel – Finalized Date format
+Finalized Date is not shown as MM/DD/YYYY. Status: In progress.
+
+7. Report Excel exports – new columns requested
+Add new columns to CRM Summary (Reviews tab), CRM Summary for Management, CRM Scorecard Results (and move Scorecard Assessment to the right of Scorecard Type), Policy Exceptions and Non-Compliant Covenants. Status: Pending – exact column names to be confirmed from Geoff's files.

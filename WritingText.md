@@ -1,12 +1,24 @@
-Hi Geoff, John,
+CASRR – Reports page: make Review Status required before running/exporting any report
 
-Agreed – no need to push the release before the freeze for this.
+Geoff's rule: to run a report, the user must select at least Report Name and Review Status. Other filters stay optional and are applied only when selected.
 
-Option for this month's load: I already loaded the current 107 MB file into the Data Mart Trial table in our Dev database using the application's own import, so all the normal transformations are applied (85,916 rows). John, could you copy that table from Dev into the Prod staging table ([dbo].[01_DATA_01_Data Mart Trial])? That gives Geoff's team the data for the sample selection without any code deployment. After the copy, a simple row count on both sides (85,916) confirms it.
+PHASE 1 – Read-only discovery (no changes). Report with file:line:
+1. In frontend/src/app/reports/page.tsx: the form state (form.reviewStatus), the Run/Preview, Export to Excel and PDF actions, and any existing required-field validation for Report Name (how the error is shown).
+2. Every report/action path that can run without a status today (all reports in the dropdown, inline exports for CRM Final Memos / Sample Summary / Covenants Summary, PDF and Excel).
+3. Any report that does not use Review Status at all (if any) – list it; do not make status required for it, and tell me.
+4. Backend: what happens today when status is missing (dates ignored, "(Status not selected)" label in CRO). Do not change backend behaviour.
 
-If copying from Dev is not possible, let me know and I'll share a SQL-based load script for the file instead.
+PHASE 2 – Plan the smallest generic change:
+- Use the same validation pattern already used for Report Name: block Run/Preview, Excel and PDF when Review Status is empty, and show a clear inline message "Please select a Review Status." next to the field (same style as existing validation).
+- Optionally mark the field as required (asterisk) the same way Report Name is marked, if Report Name has one.
+- Frontend only. No backend/API change, no SQL.
 
-Geoff – on the Review Status point: understood. I'll make Report Name and Review Status required, so a report cannot be run or exported until both are selected. Other filters will continue to apply only when selected.
+PHASE 3 – Implement only the planned change. Do not change filters, report data, Excel/PDF layouts or file names.
 
-Thanks,
-Manikant
+PHASE 4 – Verify and report:
+- ADDED and REMOVED/CHANGED (file:line).
+- On-screen before/after: Run, Excel and PDF with status blank (blocked + message) and with status selected (works as before), for at least CRM Summary, CRO Review Production, PD-LGD Grade Changes and CRM Final Memos.
+- Edge cases: changing the report after selecting a status, clearing the status, Report Name blank + Status blank (both messages).
+- Other pages (Review Queue, Review Progress exports) unaffected.
+- Builds (tsc, npm run build), git status (restore next-env.d.ts and tsconfig.tsbuildinfo).
+Do not commit or push.

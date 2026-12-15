@@ -1,7 +1,10 @@
-Hi [Manager's Name],
+Hi Nitika,
 
-I'm not feeling well today and need to take sick leave as I have a doctor's appointment. I've been experiencing some breathing difficulties related to my chronic pancreatitis, so I need to get it checked by my doctor.
+I hope you are doing well.
 
-I apologize for the short notice and any inconvenience this may cause. I'll keep you updated on my health and availability.
+I wanted to follow up on my earlier request about the call with Michael Jacobson and Jerelle Williams for the Treasury Management Dashboard. Whenever convenient, could you please check their availability and schedule a call with them this week?
 
-Thank you for your understanding.
+Their inputs will help me complete the analysis. Thank you for your help.
+
+Regards,
+Manikant

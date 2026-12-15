@@ -1,19 +1,12 @@
-CASRR – CRM Final Memos Excel: default file name should be "CRM Final Memos"
+Thank you, Geoff! I was actually out sick on Friday and Monday, but I'm feeling better now and back at work.
 
-Geoff's request: the CRM Final Memos Excel export saves as "crm-final-memos.xlsx" (old format). It should save as "CRM Final Memos.xlsx", the same way the other reports are named.
+On #244, I'll also follow up with John and Ashok today on the record retention scripts in QA, so you can validate it as soon as they're run.
 
-PHASE 1 – Read-only discovery (no changes). Report with file:line:
-1. Where the CRM Final Memos Excel file name is set (inline export in frontend/src/app/reports/page.tsx).
-2. How the other report exports build their file name (shared reportFileName helper or similar) – exact format, e.g. "CRM Summary.xlsx", and whether any date/suffix is added.
-3. Any other report export still using an old hyphenated/lowercase file name (Excel or PDF) – list only; do not change them.
+Thanks,
+Manikant
 
-PHASE 2 – Plan the smallest change: use the same shared file-name helper/format the other reports use, with the report name "CRM Final Memos". No other change to the export.
 
-PHASE 3 – Implement only that change.
+Hi John, Ashok – a gentle follow-up on the CASRR record retention scripts (#244) for QA (create-record-retention-objects.sql). This is the last open item Geoff needs to validate. Could you please let me know when they can be run, or if anything is blocking? Happy to join a quick call if that helps.
 
-PHASE 4 – Verify and report:
-- ADDED and REMOVED/CHANGED (file:line).
-- Before/after file name.
-- Confirm sheet contents, columns, the 500-row #259 message and the PDF are unchanged.
-- Builds (tsc, npm run build), git status (restore next-env.d.ts and tsconfig.tsbuildinfo).
-Do not commit or push.
+Thanks,
+Manikant

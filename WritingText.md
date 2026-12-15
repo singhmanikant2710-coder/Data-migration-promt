@@ -1,20 +1,14 @@
-Hi Geoff, John,
+Hi Geoff, John, Ashok,
 
-Thank you for raising this, and sorry for the delay on it. Here is the current status:
+Good news – the CASRR record retention script (create-record-retention-objects.sql, #244) has now been executed in QA under ticket <QA ticket number>, and I've confirmed the objects are in place. Thank you all for your patience, and thanks to Lekkala for running it.
 
-- The script for #244 is scripts/sql/create-record-retention-objects.sql (idempotent – safe to re-run).
-- I raised a ticket to run it in QA (<ticket number>) and followed up with Lekkala on 12/7, but I haven't received a confirmation yet, and the record retention objects are still not visible in the QA database.
+Geoff – you can go ahead and test #244 whenever convenient. I'm happy to set up a short Teams call to walk through it together; please let me know a time that works for you.
 
-To confirm (read-only):
-SELECT name, type_desc, create_date FROM sys.objects WHERE name LIKE '%Retention%' ORDER BY name;
-No rows = the script has not been run yet.
+Ashok – when you get a chance, could you please raise the corresponding Production ticket based on the QA ticket, so the same script can be run as part of the next Prod release (as per the release schedule after the freeze)? The script is idempotent and can be re-run safely.
 
-John/Ashok – could one of you please help run it in QA, or let me know who should pick up the ticket? The same script will also need to be included in the Prod change request.
+Please let me know if anything else is needed from my side.
 
-Once it's done, I'll verify the objects and set up a short call with Geoff to test #244.
+Thank you so much!
 
-Thanks,
+Best regards,
 Manikant
-
-
-Hi Lekkala, a gentle follow-up on the CASRR record retention script (create-record-retention-objects.sql) for QA – ticket <ticket number>. Geoff is waiting on this as the last open UAT item. Could you please let me know if it can be run today, or if anything is blocking? Thanks a lot!

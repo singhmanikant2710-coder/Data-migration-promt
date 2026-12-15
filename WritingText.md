@@ -1,22 +1,20 @@
-Hi John, Ashok,
+Hi Geoff, John,
 
-Thanks, Geoff. To make this easy, here are the details:
+Thank you for raising this, and sorry for the delay on it. Here is the current status:
 
-Script to run in QA (CASRR database):
-- scripts/sql/create-record-retention-objects.sql (record retention tables/objects for #244). The script is idempotent – it can be re-run safely.
+- The script for #244 is scripts/sql/create-record-retention-objects.sql (idempotent – safe to re-run).
+- I raised a ticket to run it in QA (<ticket number>) and followed up with Lekkala on 12/7, but I haven't received a confirmation yet, and the record retention objects are still not visible in the QA database.
 
-Quick check to confirm whether it has already been run (read-only):
+To confirm (read-only):
+SELECT name, type_desc, create_date FROM sys.objects WHERE name LIKE '%Retention%' ORDER BY name;
+No rows = the script has not been run yet.
 
-SELECT name, type_desc, create_date
-FROM sys.objects
-WHERE name LIKE '%Retention%'
-ORDER BY name;
+John/Ashok – could one of you please help run it in QA, or let me know who should pick up the ticket? The same script will also need to be included in the Prod change request.
 
-When I last checked, this returned no rows in QA, so it looks like the script has not been run yet. Once it's run, the same query should list the record retention objects.
-
-These objects will also need to go to Prod along with the release, so it would be good to include the same script in the Prod change request.
-
-Could you please confirm once it's done, or let me know if anything is blocking? I'm happy to join a quick call to walk through it.
+Once it's done, I'll verify the objects and set up a short call with Geoff to test #244.
 
 Thanks,
 Manikant
+
+
+Hi Lekkala, a gentle follow-up on the CASRR record retention script (create-record-retention-objects.sql) for QA – ticket <ticket number>. Geoff is waiting on this as the last open UAT item. Could you please let me know if it can be run today, or if anything is blocking? Thanks a lot!

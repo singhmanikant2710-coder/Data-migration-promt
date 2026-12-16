@@ -1,19 +1,17 @@
-Hi Geoff,
+Hi Nitika,
 
-Yes – you've interpreted it exactly right.
+Here's the exact CASRR status, confirmed with Geoff:
 
-- Decide later opens the review as it was last saved, without applying the unsaved edits. The draft is kept, so the next time you open the review, the same message appears again.
-- Restore and save applies the earlier unsaved edits through the normal Save and reloads the review, so you can then see them.
-- Discard draft permanently removes the unsaved edits, and the review stays as last saved.
+- Geoff confirmed today: "The team has not identified any bugs that we have not already addressed", and he is very happy with how all the enhancements work in QA.
+- All UAT issues are closed in the UAT log, including #244 (Record Retention), which Geoff tested and closed after the QA script was run.
+- Two small follow-ups requested by Geoff are fixed and deployed to QA: the CRM Final Memos Excel file name and the Sample Year filter default on Load Samples.
 
-You're right that showing the unsaved edits before deciding would be harder to follow, since it wouldn't be clear which values were changed. If it would be helpful in future, we could look at an enhancement that highlights the changed fields before restoring – but the current workflow keeps it simple and safe.
+Remaining steps for Production:
+1. Prod deployment of the current release after the code freeze (freeze ends 1/11), through the Change Request.
+2. Prod DBA ticket for the record retention script – I've requested Ashok to raise it based on the QA ticket.
+3. Geoff to add the required Selections rows in Prod (as done for QA).
 
-For the manual, a short version:
-- Restore and save – keep the earlier unsaved changes (saved and shown after reload).
-- Discard draft – throw the unsaved changes away.
-- Decide later – open the last saved review now; you'll be asked again next time.
-
-Thank you again for all your support and kind words – it's been a pleasure working with you on CASRR!
+So from a development and UAT perspective, CASRR is complete; only the Prod release steps are pending. I'll keep you posted on the CR and Prod ticket.
 
 Thanks,
 Manikant

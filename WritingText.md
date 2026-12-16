@@ -1,5 +1,7 @@
-Thank you so much, Geoff – that's very kind of you! An Amazon gift card would be lovely (amazon.in works best here in India).
+Thank you so much, Geoff – that's my personal email above. 😊
 
-But honestly, the most precious gift for me has been the chance to work with you, deliver CASRR on time, and learn so much from you along the way. Thank you for everything!
+And thank you for the LinkedIn recommendation and the note to my leadership – that truly means a lot to me. Please take your time; no rush at all.
+
+Enjoy your time off and have a wonderful holiday season with your family! I'll ping you if anything comes up.
 
 Manikant

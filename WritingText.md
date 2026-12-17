@@ -1,13 +1,10 @@
-Hi Srinivas,
+Hi Geoff, great question – yes, this is definitely possible.
 
-Thank you for the guidance. I understand now. I will keep the focus on the essentials and use AI-assisted migration to move forward.
+Allowing multiple selections in a filter (for example, all four quarterly Continuous Review samples, or two or more Units/Markets) is a moderate enhancement. Most of the effort is in updating the report queries so each selected filter accepts a list of values, showing the selected values on the Excel Filters tab and in the PDF filter text, and testing the combinations across all reports.
 
-To start the code migration for the Treasury Management Dashboard, I would need the following:
+To keep it focused, could you let me know which filters you'd like to support multiple selections? From your examples, I'm thinking Sample, Unit and Market – but please add any others (e.g. Review Type, CAS Manager).
 
-1. Legacy code: repository details or the location of the MS Access application file
-2. Database: server and database name, along with read access
-3. AD group: the group name for the required access
+Once the current release is in Production after the freeze, I can pick this up as an enhancement in January and share an estimate based on the filters you choose.
 
-Could you please help me with these details, or let me know whom I should reach out to?
-
-Thank you.
+Thanks,
+Manikant

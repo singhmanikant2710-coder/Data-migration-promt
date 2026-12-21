@@ -1,20 +1,17 @@
-Hi Ashok, Hi Gangai,
+Hi Srinivas,
 
-I hope you both are doing well.
+I hope you are doing well.
 
-I have started working on the migration of the TM Dashboard Web App (Treasury Management), and I need a little help with access. I tried raising the requests myself in First Access, but I could not find the databases or AD groups below listed there.
+A quick update on the access requests for the TM Dashboard Web App:
 
-@Ashok – Database (DEV, read access for my Windows account):
-- Server: FEDV2K16SQL01\SQLDEV01
-- Databases: TMSYSTEMSDEV, TMBCSDEV, OPS_STATUS_DEV
+- Database: I have raised the request for read access to the DEV databases (TMSYSTEMSDEV, TMBCSDEV, OPS_STATUS_DEV).
+- AD group: Of the groups listed earlier, only G-CINC-AcctMgmt_UserDev was available in First Access, and I have raised a request for it.
 
-@Gangai – AD groups (DEV and QA):
-- G-TMD-BSC_TRACKING_DEV_BSCUSER / G-TMD-BSC_TRACKING_QA_BSCUSER
-- G-TMD-BSC_TRACKING_DEV_BSCADMIN / G-TMD-BSC_TRACKING_QA_BSCADMIN
-- G-TMD-OPERATIONS_STATUS_DEV_OPSUSER / G-TMD-OPERATIONS_STATUS_QA_OPSUSER
-- G-TMD-DOCUMENT_ARCHIVE_DEV_DOCARCUSER / G-TMD-DOCUMENT_ARCHIVE_QA_DOCARCUSER
-- G-CINC-AcctMgmt_User_DEV / G-CINC-AcctMgmt_User_QA
+Both requests are currently pending your approval. Whenever convenient, could you please review them?
 
-Whenever you have a moment, could you please guide me on how to request these access, or let me know if I should reach out to someone else?
+For the Bitbucket repository and the remaining AD groups, I will follow your guidance on the right process. As soon as I get repository access, I will start the code analysis and the migration work.
 
-Thank you so much for your help. I really appreciate it.
+Thank you for your support.
+
+Best regards,
+Manikant Singh

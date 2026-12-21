@@ -1,22 +1,18 @@
-## Human-curated facts (overrides workspace.generated.md)
+Hi Koushik,
 
-### Stack
-- Backend: .NET 8, Clean Architecture — `backend/` (Casrr.Domain, Casrr.Application, Casrr.Infrastructure, Casrr.Api). Solution: `casrr.sln` at repo root.
-- Frontend: Next.js / React / **TypeScript** — `frontend/` (the probe's "javascript" label is wrong).
-- Database: Azure SQL Managed Instance (SQL Server). App does not run migrations.
-- PDFs: @react-pdf, one .tsx per report in `frontend/src/components/pdf/`, shared `pageSetup.ts` + `HtmlRichText.tsx`.
-- Read `AGENTS.md` and `UI-PATTERNS.md` at repo root before changing code.
+The harness setup on fhn-casrr is complete. Summary:
 
-### Build / verify commands
-- Backend: `dotnet build casrr.sln` ; tests: `dotnet test casrr.sln`
-- Frontend (run in `frontend/`): `npx tsc --noEmit` ; `npm run lint` ; `npm run build`
-- After a frontend build, restore `frontend/next-env.d.ts` and `frontend/tsconfig.tsbuildinfo` if rewritten.
+Done:
+- Installed agenticai-dkr-harness (fhn v0.1.0)
+- Ran fhn init --profile fhn --stack react on fhn-casrr (develop). .devin/ was created and .gitignore updated
+- Set up .devin/local/.env (Jira email + API token, LF line endings; the file is gitignored)
+- az login done with the FHN tenant
+- fhn doctor: PASS for Python, git, az, npx, Environment, Profile, Scripts, Hooks, Jira (HTTP 200), Azure DevOps (HTTP 200)
+- fhn profile measure done. The probe only detected frontend/, so I added the .NET 8 backend, casrr.sln, build/test commands and repo rules to .devin/team/workspace.curated.md
+- fhn status: drift none, profile ok
 
-### Rules
-- Branch: `develop`. Never commit or push unless the developer explicitly asks.
-- Never use `git add .` — commit with an explicit file list.
-- Never commit: `test-data/`, `legacy/` (*.accdb), `devin-output/`, `frontend/tsconfig.tsbuildinfo`, `frontend/next-env.d.ts`, diagnostic SQL or temp harness files.
-- Database changes: never change schema or data from the app. Write SQL only as idempotent scripts in `scripts/sql/` (with a matching rollback script) for the DBA team to run.
-- Existing functionality must not break: smallest generic change, backward-compatible API contracts, NULL-safe saves, no edits to shared helpers unless discovery proves it is needed.
-- Output reports and discovery stay in chat — do not write them into .txt or other files.
-- `legacy/` is the old MS Access app (reference only). `discovery/`, `deliverables/`, `docs/` are documentation, not runtime code.
+Need your help on two things:
+1. Devin CLI is not on my PATH (doctor shows SKIP). How should I install it, so I can run "devin mcp login atlassian"?
+2. Can I raise a PR to develop with only .devin/ and .gitignore? Or would you like to review the files first?
+
+Nothing has been committed yet. Thanks!

@@ -1,10 +1,7 @@
 Hi Srinivas,
 
-A quick update on the Bitbucket repository access. I reached out to Uday as you suggested. He mentioned that the colleagues who usually grant this access (Dan H, Hema S and Danny D) are currently out, so the access may not be resolved today.
+As per Uday, Dan H and Hema S are out of office until the beginning of next year. Danny D, who has Bitbucket admin access, is out sick and should be back once he recovers, but there is no confirmed date yet.
 
-He also mentioned that if it becomes urgent, we can escalate to Brad B (DevOps manager). Please let me know how you would like me to proceed. Meanwhile, I will continue with whatever analysis I can do from the Confluence documentation.
+Uday suggested that if we need the repository access within 24 hours, you or I could drop a note to Brad B (DevOps manager) asking for his direction. Please let me know if you would like me to reach out to Brad, or if we should wait for Danny to return.
 
 Thank you.
-
-
-Thank you so much for the update and the heads-up, Uday. I completely understand. I will let Srinivas know, and we will reach out to Brad only if it becomes urgent. I really appreciate your help.

@@ -1,41 +1,24 @@
-UI/UX ALIGNMENT – make TMDashboard look and feel like CASRR (premium enterprise product)
+UI POLISH – the shell and pages are in place, but the finish is not yet at CASRR's level. Compare side by side with fhn-casrr (READ ONLY) and fix the following. Frontend only; no backend/data changes.
 
-Read fhn-casrr (READ ONLY) and reuse its visual design system for TMDashboard: colours, typography, spacing, shadows, the sign-in page, the header, the left sidebar navigation and the page layout. Copy only the visual patterns and component structure – never CASRR business code, names, menu items, URLs, IDs or secrets.
+SIGN-IN PAGE
+1. Logo: use the same First Horizon wordmark asset/style as CASRR (icon + "FIRST HORIZON." as one crisp image, correct size, left-aligned inside the logo block). No separate tiny icon with a large gap. Use an SVG or a high-resolution asset so it is not blurry.
+2. Title on ONE line: "Sign in to TM Dashboard". Put the full name in the description: "Use your Microsoft credentials to access the Treasury Management Services Dashboard."
+3. Card width equal to the logo block (same as CASRR), consistent padding, and the grey footer band for the access/acceptable-use note, exactly like CASRR. Remove the empty gap above the footer text.
+4. Button: same navy style, size and icon placement as CASRR's "Sign in with Microsoft". In Local mode keep the label "Continue as Local Test User" in the same navy style, with the existing amber warning box below it.
+5. Environment label top-right in the card, styled like CASRR (subtle), showing Local/Dev/QA; hidden in Production.
 
-Implement in TMDashboard (frontend only; no backend, API or data changes):
+HEADER AND SIDEBAR
+6. Header: same wordmark logo as CASRR + a vertical divider + "Treasury Management Services Dashboard"; consistent vertical alignment and spacing.
+7. Sidebar item labels must never truncate. Do not show "COMING SOON" pills in the sidebar; show disabled items with muted text and a small "Soon" indicator or a tooltip only, so the full labels "BSC Requests" and "Daily Operations Status" are visible.
+8. Fix the horizontal scrollbar at the bottom of the sidebar (no horizontal overflow anywhere).
+9. Add the copyright text at the bottom of the sidebar like CASRR, and keep the main-content footer consistent.
 
-1. Sign-in page (/auth landing) – same style as CASRR: full-page navy gradient, First Horizon logo block, white card with "Sign in to Treasury Management Services Dashboard", short description, "Sign in with Microsoft" button, session length text, environment label, access/acceptable-use note. In Local test mode show a clearly marked "Continue as Local Test User" button instead.
+HOME PAGE
+10. Application Launcher: align the Log In button vertically with the dropdown (same height, bottom-aligned on one row). Put the helper text "Log In will be available in a later release." below the whole row, aligned to the left, not under the button.
+11. Tiles: equal height, consistent accent bar colours (same palette as CASRR: navy/blue for primary, green for secondary – no faint/washed colours). With 3 tiles, use a 3-column grid on wide screens (2 on medium, 1 on small) so there is no empty slot.
+12. Consistent vertical spacing between sections (one spacing scale), equal card heights in each row, and the same card border/shadow/radius as CASRR.
+13. Check at 1366×768, 1920×1080 and a narrow width: no overlap, no truncation, no horizontal scroll.
 
-2. App shell:
-   - Header: First Horizon logo + "Treasury Management Services Dashboard", right side user avatar with initials, display name, environment badge (Local/Dev/QA – hidden in Production), sign-out in a user menu.
-   - Left sidebar "MAIN MENU" (pin/collapse like CASRR) with: Home (Portal), BSC Requests, Daily Operations Status. Items for features not yet built must be visibly disabled with a "Coming soon" tooltip – no broken links.
-   - Main content area using the full width, page title + breadcrumb, consistent card style.
-   - Footer under the sidebar like CASRR: "© {year} First Horizon National Corporation. All Rights Reserved."
+Keep all rules: work only inside C:\Users\CC438\source\repos\TMDashboard, nonce CSP intact, accessibility (keyboard, focus, contrast AA). Update UI-PATTERNS.md with any new rule.
 
-3. Portal (Home) page layout, prepared for upcoming phases:
-   - "Welcome, {name}" header section.
-   - Application Launcher card (current dropdown + Log In) styled like CASRR form controls.
-   - Placeholder cards (skeleton/empty state, clearly labelled "Available in a later phase") for: Open Requests summary, BSC Tracking Requests statistics, Daily Operations Status – in the same positions the legacy page uses, so later phases only fill them in.
-
-4. Design system:
-   - Put shared tokens (colours, spacing, radius, shadows, font sizes) in one place (Tailwind theme / CSS variables) and update UI-PATTERNS.md with the rules and examples.
-   - Reuse/extend the existing components (Card, Button, Select, LoadingState, EmptyState, ErrorBanner); add Sidebar, PageHeader, Avatar, Badge, Tooltip.
-   - Responsive (sidebar collapses on small screens), accessible (keyboard navigation, focus states, ARIA labels, colour contrast AA).
-   - Hide the Next.js dev indicator (devIndicators: false).
-
-5. Rules: all existing rules apply (work only inside C:\Users\CC438\source\repos\TMDashboard, no temp files outside it, no backend/data changes, no secrets). Keep the nonce CSP working (no inline styles/scripts).
-
-VERIFY + REPORT (chat only): ADDED / CHANGED / REMOVED file list, screenshots or a clear description of the sign-in page, shell and portal, accessibility checklist, typecheck/lint/build/audit results, and confirm backend tests still pass (119/119). End with "Do not commit or push."
-
-3. Home (Portal) page – match the CASRR home page layout exactly in style:
-   - Welcome banner: full-width navy strip with a TMDashboard app icon + short name "TM Dashboard" on the left, "Welcome back, {display name}" in the centre, and today's date (e.g. "Tuesday, December 22, 2026") on the right.
-   - Application Launcher card (dropdown + Log In) directly below the banner, styled like CASRR form controls.
-   - Navigation tiles in a 2-column grid (1 column on small screens), same style as CASRR tiles: icon, bold title, short description, coloured left accent bar, subtle shadow, hover state, whole tile clickable, keyboard accessible:
-       • BSC Requests – "Open requests, statistics and record details"
-       • Daily Operations Status – "Active and archived issues, subscription"
-       • Email Viewer – "BSC request emails and attachments" (only reachable from a record; show as info tile, not a link)
-     Tiles for features not built yet must be visibly disabled with a "Coming soon" label – no broken links.
-   - Below the tiles, placeholder sections for the BSC statistics, open-requests summary and Daily Operations Status, each in a card with an empty state "Available in a later phase", so later phases only fill them in.
-   - Small version text at the bottom (e.g. "TM Dashboard v0.3.0"), read from package.json/runtime config.
-   - Header right side: user display name, initials avatar, environment badge (hidden in Production) and a user menu with Sign out. Do not add a settings icon unless it has a real function.
-   - Sidebar: active item highlighted like CASRR; collapsible "MAIN MENU" with Home, BSC Requests, Daily Operations Status.
+VERIFY + REPORT (chat only): CHANGED/ADDED files, before/after description per numbered item, typecheck/lint/build/audit results, backend tests still pass. End with "Do not commit or push."

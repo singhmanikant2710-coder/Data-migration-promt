@@ -1,66 +1,50 @@
+Plan A1–A8 is approved with the changes and answers below. Then start Phase B.
 
-ROLE
-You are a senior full-stack engineer. Build the foundation of a NEW application that replaces the legacy TMDashboard_WebApp (ASP.NET Web Forms, VB.NET). You already have the full read-only discovery report of the legacy app from this session – use it as the functional source of truth.
+ANSWERS TO OPEN QUESTIONS
+Q1. You may run READ-ONLY queries against INFORMATION_SCHEMA on the DEV databases (FEDV2K16SQL01\SQLDEV01) to confirm System_Names columns. SELECT only, nothing else. Use explicit column names, never SELECT *.
+Q2. Implement BscAccess with Mode = DatabaseLookup (legacy rule, default) and AdGroups, selectable by configuration. Do not add the combined mode yet. Final rule is pending business confirmation.
+Q3. Use bare group names exactly as in the legacy config (IsInRole). Keep group names in configuration per environment.
+Q4. /health must also require authentication (the IIS site will have anonymous access disabled). Return only "Healthy"/"Unhealthy", no details.
+Q5. Hosting is not confirmed yet. Design for on-premise IIS on Windows with Windows authentication (same as legacy, servers dc0dtmu02/03). Recommended option: Next.js static export (output: "export") served by IIS, with the API as an IIS application under the same site (e.g. /TMDashboard for UI and /TMDashboard/api for the API). This removes Node from the server and the need for CORS in QA/Production. Keep CORS configuration-driven for local development only. Move the CSP from the per-request nonce proxy to IIS response headers (web.config) using a strict policy compatible with static export. If static export blocks any planned feature, STOP and explain before choosing another option.
+Q6. Yes – use a separate least-privilege connection string (ConnectionStrings:OpsSubscriptionWriteDb) only for the subscription write. If AD returns no display name, reject the request with a clear error and make NO change (do not delete the existing subscription).
+Q7. 3 attempts with exponential back-off, plus a timeout, all configurable.
+Q8. Do not implement the ?REC= deep link now. Keep it out of scope until confirmed.
+Q9. Use the SAME major versions as fhn-casrr for Next.js, React, TypeScript, Tailwind CSS and ESLint (read its package.json; do not modify it). Run npm audit and report any finding.
+Q10. Footer: "© {current year} First Horizon National Corporation. All Rights Reserved." with the year computed at build/runtime.
+Q11. Stay on SQL logins for now; credentials only via user-secrets/environment variables, never in files.
+Q12. XML/TSDoc comments only. No legacy-style file header blocks.
 
-TARGET STACK
-- Backend: .NET 8, Clean Architecture – TMDashboard.Domain, TMDashboard.Application, TMDashboard.Infrastructure, TMDashboard.Api (+ TMDashboard.UnitTests)
-- Frontend: Next.js (App Router) + React + TypeScript
-- Data: existing SQL Server databases only – SYSTEM_DB (TMSYSTEMS*), BSC_DB (TMBCS*), OPS_DB (OPS_STATUS*). Dapper with parameterised SQL.
-- Auth: Windows/Negotiate authentication + AD-group-based authorization policies
+ADDITIONAL REQUIREMENT – COMPLETE, REPO-READY FOLDER
+This folder will be copied as-is into a new Bitbucket repository, so it must contain every file needed from local development through deployment. In addition to A1, add:
 
-USE OF THE CASRR REPOSITORY (fhn-casrr) – STRICT
-- Use it ONLY as a reference for folder structure, layering, naming conventions, coding style, API/error-handling patterns and frontend layout patterns.
-- Do NOT copy any CASRR database objects, entities, business logic, SQL, connection strings, configuration values, secrets, AD groups or test data.
-- Do NOT modify the fhn-casrr repository in any way.
+Root
+- README.md – overview, architecture diagram (text), prerequisites, local setup step by step, how to run tests, environment configuration, troubleshooting.
+- AGENTS.md – rules for any AI/developer working in this repo: the NON-NEGOTIABLE RULES from my brief (read-only DB except subscription, no schema changes, no secrets, parameterised SQL only, no commits by agents, like-for-like behaviour), layering rules, coding conventions and the definition of done (build, tests, lint, tsc pass).
+- .gitignore – must exclude bin/, obj/, node_modules/, .next/, out/, coverage, *.user, .vs/, .env, .env.local, any appsettings.*.local.json, publish output and any secrets file.
+- .gitattributes, .editorconfig
+- CHANGELOG.md (start at 0.1.0)
 
-NON-NEGOTIABLE RULES
-1. Work in a NEW, separate folder/repository for TMDashboard. Do NOT modify the legacy TMDashboard_WebApp code.
-2. Do NOT commit or push. Do NOT write reports or notes into any file – report in this chat only.
-3. NO schema changes. Do not create, alter or drop any table, view, procedure or index. If something seems needed, STOP and ask.
-4. Data safety: the app is READ-ONLY on all databases except OPS_DB.Subscription. That single write must be one transaction (delete + insert, commit or full rollback) so a user can never lose their subscription on failure. No other INSERT/UPDATE/DELETE anywhere.
-5. No secrets in code or in committed config. Connection strings and service URLs come from environment variables / user-secrets; appsettings.json contains placeholders only. Never print credentials.
-6. Security by default:
-   - Every SQL statement parameterised (no string concatenation). Validate all inputs server-side (types, ranges, allowed values / whitelists for groupBy and filter fields).
-   - Every API endpoint requires authentication; record/email endpoints also enforce a BSC-access policy (same rule as legacy: BSC Users → TMSO ID → TMSO Assets). Make this policy configurable, because we are still confirming it with the business.
-   - No stack traces or raw exception messages to the client – use ProblemDetails with a correlation ID; log details server-side.
-   - Security headers (CSP, X-Content-Type-Options, X-Frame-Options/frame-ancestors, Referrer-Policy), HTTPS redirection, restrictive CORS (frontend origin only).
-   - Email HTML must later be sanitised and rendered in a sandboxed iframe; attachments must be streamed, never written to disk (just plan this now).
-   - Use only well-maintained packages with no known critical vulnerabilities; list every package and version you add.
-7. Local development: the AD service and the Exchange inbox service are not reachable from developer machines. Put both behind interfaces (IAdDirectory, IBscInboxClient) with real implementations plus Development-only stub implementations, selected by configuration. The stubs must be impossible to enable outside the Development environment (fail fast at startup).
-8. Like-for-like behaviour: keep all business rules from the discovery report (status mapping, stats definitions, sort orders, "TBD" ETA rule, 6:00 AM last-updated rule, launcher table, etc.). Do not invent new features. Anything unclear → list it as a question, do not guess.
-9. Code quality: small, single-purpose classes and components, clear names, XML/TSDoc comments on public members, no dead code, no magic strings (constants/config), nullable reference types enabled, warnings as errors in the backend, strict TypeScript in the frontend.
+backend
+- appsettings.json (placeholders only) plus appsettings.Development.json, appsettings.QA.json, appsettings.Production.json containing ONLY non-secret values (environment-specific AD group names from the discovery report, service endpoints, timeouts, CORS for Development only). Connection strings and passwords must NOT appear in any file.
+- web.config for IIS (ASP.NET Core Module V2, hostingModel="inprocess", Windows authentication enabled, anonymous disabled, security headers, request limits, stdout logging off by default).
+- Properties/launchSettings.json for local IIS Express / Kestrel with Windows auth.
 
-PHASE 1 SCOPE (do only this, then stop)
+frontend
+- .env.example, .env.development, .env.qa, .env.production containing only non-secret values (API base path).
+- next.config with static export settings and basePath for the IIS sub-path.
+- web.config for the static site on IIS (Windows auth, anonymous disabled, CSP and other security headers, URL rewrite for client-side routes, MIME types).
 
-A. Plan (before writing code) – reply in chat with:
-   - Final folder/project structure (tree) and what goes in each layer.
-   - List of all API endpoints for the full app (method, route, purpose, auth policy) mapped to the legacy feature.
-   - List of all frontend routes/pages and main components mapped to legacy screens (Portal, Requests list, Record details, Email viewer).
-   - Configuration keys you will use (names only).
-   - Packages you will add (name + version + why).
-   - Open questions.
-   Then WAIT for my approval before step B.
+deploy (new folder)
+- docs/DEPLOYMENT.md – IIS prerequisites (.NET 8 Hosting Bundle, URL Rewrite), app pool settings (No Managed Code, identity), site/application layout, Windows authentication setup, how to set secrets on the server (environment variables), database permissions required per environment (read-only logins for SYSTEM/BSC/OPS, write only on OPS_STATUS.dbo.Subscription), AD groups required per environment, smoke-test checklist, rollback steps.
+- scripts/publish.ps1 – builds and publishes backend and frontend into one release folder (Release configuration, runs tests first, fails on any error).
+- ci/README.md – what a CI pipeline must run (restore, build, test, lint, tsc, publish, artifact). Do NOT invent CloudBees/Ansible configuration; leave clear TODO placeholders for the DevOps team, referencing the legacy cicd.properties format only as information.
 
-B. After approval, implement the foundation only:
-   - Solution + all projects, references, Directory.Build.props (nullable, warnings as errors, analyzers).
-   - Api: Negotiate auth, authorization policies (BscAccess configurable), global exception handler → ProblemDetails, correlation ID, structured logging, health endpoint, security headers, CORS, Swagger in Development only.
-   - Infrastructure: Dapper connection factory for SYSTEM_DB, BSC_DB, OPS_DB (read-only by default); IAdDirectory + IBscInboxClient with real + Development stub implementations.
-   - First vertical slice end-to-end: GET /api/me and GET /api/applications (System_Names where in_use = 1, ordered by sys_name), with unit tests.
-   - Frontend: Next.js app shell – professional, clean layout (header with app name and user name, main content area, footer), responsive, accessible (keyboard + screen-reader friendly), consistent spacing/typography, loading/empty/error states, an API client layer with typed DTOs, and the Portal page showing the welcome name and the application drop-down from the API (Log In action can be a placeholder for now).
-   - README: how to run backend and frontend locally (env variables/user-secrets, Development stubs).
+sql
+- scripts/sql/README.md stating that this application requires NO schema changes, and listing the exact permissions (GRANT statements as documentation only, not executed) the DBA must give to the application logins per database.
 
-PHASE 1 VERIFY + REPORT (in chat, no files)
-- Root-cause/decisions summary.
-- ADDED: every file created (path) with one-line purpose.
-- CHANGED/REMOVED: should be none outside the new folder – confirm.
-- Security checklist: each rule above → how it is met (file:line).
-- Data-safety checklist: confirm no write statements exist yet and no schema changes.
-- Build/test results: dotnet build, dotnet test, npx tsc --noEmit, npm run lint, npm run build.
-- Screenshots or description of the Portal page.
-- git status (new folder only).
-- Next phases you propose (Phase 2: BSC stats + queue summary; Phase 3: requests list + record details; Phase 4: email viewer; Phase 5: ops issues + subscription; Phase 6: launcher + hardening + tests).
-- End with: "Do not commit or push."
+docs
+- docs/ARCHITECTURE.md – layers, request flow, auth flow, data access rules, error handling, logging.
+- docs/LEGACY-MAPPING.md – every legacy page/feature/query (S1–S16) → new endpoint/component/phase, plus features intentionally dropped.
+- docs/SECURITY.md – how each security rule is implemented, and the legacy issues fixed (from discovery section 10).
 
-1. Create a NEW folder named "TMDashboard" at C:\Users\CC438\source\repos\TMDashboard and build the entire new application inside it. Do NOT create or modify anything outside this folder. Do NOT modify the legacy TMDashboard_WebApp code.
-
-- Confirm every new file is inside C:\Users\CC438\source\repos\TMDashboard and nothing outside it was created or changed.
+Everything else in your plan stays as approved. Keep all Phase 1 rules: work only inside C:\Users\CC438\source\repos\TMDashboard, no commits, report in chat only, and end with the full VERIFY + REPORT section ("Do not commit or push.").

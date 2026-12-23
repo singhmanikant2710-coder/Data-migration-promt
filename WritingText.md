@@ -1,26 +1,15 @@
-Phase 2 verified in the browser and accepted. Small fixes first (frontend only):
-1. Replace the "View by X" toggle button with a segmented control [Status | TMSO | Product | Owner] that clearly shows the CURRENT grouping (accessible: role="tablist" or radio group, keyboard support).
-2. Owner view shows "UNASSIGNED Implementation" twice (80 and 54) – keep like-for-like, but add Q-P2-2 to the Open questions in docs/LEGACY-MAPPING.md: "Owner grouping shows duplicate display names for different user IDs – confirm whether to merge."
-3. Statistics card: no large empty area below the table; cards in that row align at the top and size to content.
+Small fixes accepted. Answers to the Phase 3 questions:
 
-PHASE 3 – BSC requests list and record details (like-for-like with legacy Details.aspx)
+1. Status history: (a) keep like legacy – no history section. Add Q-P3-2 to Open questions: "Legacy status history came from DOC_DB (dropped). Show history from BSC_DB.dbo.Status_Updates? – confirm with business."
+2. Documents grid: leave it out. Note in docs/LEGACY-MAPPING.md that it was disabled in legacy and depended on DOC_DB.
+3. Five extra filters: include them, implemented SERVER-SIDE because we add paging: the distinct values for each dropdown come from an endpoint over the full filtered result (not the current page), the selected values are sent as typed parameters and validated against a whitelist of filter fields (never used as column names). Changing a filter resets to page 1.
+4. Status "Unassigned": keep exactly like legacy and add Q-P3-1 (link it to Q-P2-1).
+5. Dates: list "Date Opened" as M/d/yyyy hh:mm tt (like legacy); everything else exactly as legacy formats it.
 
-Step 1 – Discovery (read-only, report in chat before coding only if something is unclear; otherwise continue):
-- Map Details.aspx / Details.aspx.vb completely with file:line: every query, list columns, filters, sorting, paging, record detail fields, status history, linked emails, any actions/buttons, and how Login.aspx category clicks pass parameters (including the employeenumber path).
-- Confirm there are NO writes on Details; if any write exists, STOP and list it – do not implement writes in this phase.
+Additional points:
+- Access: legacy checked BSC access only on the category click; Details.aspx itself was reachable by URL without a check. Enforce the BscAccess policy server-side on all Phase 3 endpoints, and confirm (file:line) that the DatabaseLookup mode follows the same chain as Login.aspx.vb:1155-1250 (employee number → Users → TMSO ID → TMSO assistants). Unknown or not-permitted record → 404; the UI shows "Record not found" with a link back to the portal (legacy redirected silently).
+- Paging is new: default newest first (like legacy), page size 50 with options 25/50/100, total count shown. Sorting only on whitelisted columns.
+- Keep the Owner inner join with dbo.Users and the open-only rule exactly like legacy.
+- Linked emails: list From / Date / Subject ordered by date like legacy; the subject is not a link yet ("Available in Phase 4").
 
-Step 2 – Backend:
-- GET /api/v1/bsc/requests?groupBy=&key=&page=&pageSize=&sort= → the same records legacy lists for a category (same filters, Complete1 = 0 logic, same status mapping), server-side paging and whitelisted sort columns.
-- GET /api/v1/bsc/requests/{id} → record details + status history + linked email list (metadata only; email body/attachments come in Phase 4).
-- Authorisation: protect these endpoints with the BscAccess policy (legacy had no authz on Details – this is a security fix; keep it configurable as already designed). Return 404 (not 403) for records the user may not see, to avoid ID probing.
-- Read-only parameterised SQL constants in Queries/, SqlSafetyTests, unit/integration tests (paging bounds, sort whitelist, invalid id, unauthorised user, NULL fields).
-
-Step 3 – Frontend:
-- Make category names in the Open Requests Summary clickable → /bsc/requests?groupBy=…&key=… (enable the "BSC Requests" sidebar item and tile).
-- Requests list page: CASRR-style table with header, filter chip showing the category, server-side paging/sorting, row click → details. Loading/empty/error states.
-- Record details page: header with key fields, sections (request info, status history timeline/table, linked emails list – opening an email shows "Available in Phase 4"), back link preserving the list filter/page.
-- NULL/empty values shown as "—", dates as M/d/yyyy like legacy.
-
-Verification: compare list counts and at least 5 record detail pages with the legacy SQL on DEV (same approach as Phase 2), and list the comparison.
-
-Rules as before (only inside C:\Users\CC438\source\repos\TMDashboard, do not start servers, no schema changes, no secrets, no temp files outside the folder). VERIFY + REPORT in chat: ADDED/CHANGED/REMOVED with paths, legacy vs new comparison, security and data-safety checklists, NULL/edge cases, build/test/lint/typecheck/audit results. End with "Do not commit or push."
+Proceed with Phase 3 implementation as specified in my previous message. Rules as before. VERIFY + REPORT in chat: ADDED/CHANGED/REMOVED with paths, legacy vs new comparison (list counts per grouping and at least 5 record detail pages), security and data-safety checklists, NULL/edge cases, build/test/lint/typecheck/audit results. Do not start servers. End with "Do not commit or push."

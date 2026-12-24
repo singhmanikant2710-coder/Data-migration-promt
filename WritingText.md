@@ -1,8 +1,11 @@
-Phase 4 accepted pending my browser check. Four follow-ups:
+UI refinements from the browser check (frontend only):
 
-1. Dependencies: the report lists "HtmlSanitizer 1.10.88" and "HtmlSanitizer 1.11.26". List the exact package names and versions that are direct references (I assume one is AngleSharp), with publish dates and licences.
-2. Inline cid images: the sanitiser removes data: images (EmailHtmlSanitizer.cs:68), but embedded cid images are delivered as data: URIs. Confirm (file:line) that cid embedding happens AFTER sanitising (only for images that passed the policy), and point to the test that proves an embedded inline image is present in the final body.
-3. SecurityHeadersMiddleware.cs:54: an endpoint-set CSP must not be able to weaken the default. Restrict the override to the attachment-download endpoint only (e.g. an explicit endpoint metadata/attribute), and add tests: normal API responses always get the default CSP; the download gets "sandbox"; any other endpoint that tries to set a CSP still gets the default.
-4. Download link: revoking the object URL after 1 second can cancel the save in some browsers. Revoke it after the click has been processed with a safe delay (or on the next tick plus a longer timeout), and keep nothing in browser storage.
+1. Home – Open Requests card: the section bar is crowded (title, Go to Record and the grouping control stacked on two lines). Make the bar one row: title on the left, the Status/TMSO/Product/Owner segmented control on the right, vertically centred. Remove "Go to Record #" from this card.
 
-Report CHANGED files (file:line) and test results. Do not start servers. Do not commit or push.
+2. Global "Go to Record #": move the quick lookup into the main top header (right side, before the environment badge / user name) as a compact input with a search icon and Enter-to-submit (button optional), available on every page. Same validation as now (digits only, max 10, inline message). Remove the duplicate lookup from the BSC Requests page header.
+
+3. Requests list toolbar: put "TOTAL: N requests", the search box (flexible width) and "Rows per page" on ONE toolbar row above the Filters panel – no large empty area. Wrap neatly on small screens.
+
+4. E-mail header display (display only, no data change): split To / CC on ";" and ",", trim, drop empty parts; show "—" when nothing is left (e.g. CC ";"). Show multiple recipients as a comma-separated list; long lists truncate with a tooltip.
+
+Keep all existing rules (one-row headers, no horizontal scroll at 1366px+, tokens, accessibility, CSP). Update UI-PATTERNS.md. Report CHANGED files and typecheck/lint/build/test results. Do not start servers. Do not commit or push.

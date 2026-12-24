@@ -1,12 +1,12 @@
-Hi Geoff,
+Browser check passed except three search refinements (keep all security rules):
 
-Thank you so much for the sign-off and for your very kind words – they truly mean a lot to me and to our whole team.
+1. Record # search must be a PREFIX match: typing "70" lists every record whose Record # starts with 70 (e.g. 700407, 701180); typing the full number lists just that record. Text input keeps the customer "contains" match.
+   - Backend: when the search is digits only, match CAST(RecNo AS varchar(10)) LIKE @prefix + '%' OR customer LIKE '%' + @text + '%'. Typed parameters only, LIKE wildcards in user input escaped (%, _, [), read-only SQL constant in Queries/, SqlSafetyTests pass. The search runs inside the already-filtered category, so no full-table scan.
+   - Allow searching from 1 digit for Record # prefixes (text search still minimum 2 characters).
+   - Tests: "70" prefix, full number, 1 digit, digits with wildcard characters, text search unchanged, search + filters + paging.
 
-It has been a real privilege to work with you on CASRR. Your detailed testing, clear feedback and constant support made a huge difference in getting the application to where it is today. Thank you also for the thoughtful gift card – I truly appreciate it.
+2. The search box is too wide: give it a fixed comfortable width (about 320–400px, max-w-md) on the toolbar row, left-aligned after the TOTAL pill; Rows per page stays right-aligned. On small screens it may take the full width.
 
-As planned, I'll pick up the January items (multi-select filters and the Distributed Date edit feature) when I'm back on January 4, and we'll support the Production release after the code freeze.
+3. Input limits: list search max 100 characters (unchanged); Go to Record # max 10 digits (int maximum 2,147,483,647 – show "Record # must be at most 10 digits" if longer). Do not truncate silently: show the inline message instead.
 
-Wishing you and your family a very Merry Christmas and a Happy New Year!
-
-Warm regards,
-Manikant Singh
+Report CHANGED files (file:line), the SQL change and test results. Do not start servers. Do not commit or push.
